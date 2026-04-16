@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فلاديمير لينين - موقع تعريفي</title>
+    <style>
+        /* أنماط عامة */
+        :root {
+            --primary-color: #ce0c0c;
+            --secondary-color: #ffd700;
+            --dark-color: #1a1a1a;
+            --light-color: #f4f4f4;
+            --soviet-red: #c11313;
+            --soviet-gold: #d4af37;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231a1a1a"/><path d="M50,10 L60,40 L90,40 L65,60 L75,90 L50,70 L25,90 L35,60 L10,40 L40,40 Z" fill="%23cc0000"/></svg>');
+            background-size: 200px;
+            color: var(--light-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* رأس الصفحة */
+        header {
+            background-color: var(--dark-color);
+            padding: 1rem 0;
+            border-bottom: 5px solid var(--soviet-red);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--soviet-red);
+            margin-left: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--light-color);
+        }
+        
+        /* شريط التنقل */
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin: 0 10px;
+        }
+        
+        nav ul li a {
+            color: var(--light-color);
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        nav ul li a:hover {
+            background-color: var(--soviet-red);
+            color: var(--secondary-color);
+        }
+        
+        /* اختيار اللغة */
+        .language-selector {
+            display: flex;
+        }
+        
+        .language-selector button {
+            background: none;
+            border: none;
+            color: var(--light-color);
+            margin: 0 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 5px 10px;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .language-selector button:hover {
+            background-color: var(--soviet-red);
+        }
+        
+        /* المحتوى الرئيسي */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.6);
+            margin-bottom: 2rem;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* أقسام المحتوى */
+        .content-section {
+            background: rgba(26, 26, 26, 0.9);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+            border-left: 5px solid var(--soviet-red);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .content-section h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--soviet-red);
+            padding-bottom: 0.5rem;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .content-card {
+            background: rgba(40, 40, 40, 0.9);
+            padding: 1.5rem;
+            border-radius: 5px;
+            transition: transform 0.3s ease;
+            border-top: 3px solid var(--soviet-red);
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .content-card h4 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            background-color: var(--dark-color);
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 5px solid var(--soviet-red);
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            margin: 1rem 0;
+        }
+        
+        .footer-links a {
+            color: var(--light-color);
+            margin: 0 10px;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">☭</div>
+                    <h1>فلاديمير لينين</h1>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#home" data-lang-key="home">الرئيسية</a></li>
+                        <li><a href="#biography" data-lang-key="biography">سيرة ذاتية</a></li>
+                        <li><a href="#works" data-lang-key="works">أعماله</a></li>
+                        <li><a href="#legacy" data-lang-key="legacy">إرثه</a></li>
+                        <li><a href="#gallery" data-lang-key="gallery">معرض الصور</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="language-selector">
+                    <button onclick="changeLanguage('ar')">العربية</button>
+                    <button onclick="changeLanguage('en')">English</button>
+                    <button onclick="changeLanguage('fr')">Français</button>
+                    <button onclick="changeLanguage('ru')">Русский</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h2 data-lang-key="heroTitle">فلاديمير إليتش لينين</h2>
+            <p data-lang-key="heroSubtitle">قائد الثورة البلشفية ومؤسس الاتحاد السوفيتي</p>
+        </div>
+    </section>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        <!-- سيرة ذاتية -->
+        <section id="biography" class="content-section">
+            <h3 data-lang-key="biography">سيرة ذاتية</h3>
+            <div class="content-grid">
+                <div class="content-card">
+                    <h4 data-lang-key="earlyLife">الحياة المبكرة</h4>
+                    <p data-lang-key="earlyLifeText">ولد فلاديمير إليتش أوليانوف (لينين) في 22 أبريل 1870 في سيمبيرسك، الإمبراطورية الروسية. كان والده مفتشًا للمدارس، وتأثر لينين في شبابه بإعدام أخيه الأكبر بسبب مشاركته في مؤامرة لاغتيال القصر.</p>
+                </div>
+                <div class="content-card">
+                    <h4 data-lang-key="politicalAwakening">الصحوة السياسية</h4>
+                    <p data-lang-key="politicalAwakeningText">طُرد لينين من جامعة قازان بسبب مشاركته في احتجاجات طلابية. درس القانون بشكل مستقل وأصبح محامياً. تأثر بأعمال كارل ماركس وانخرط في النشاط الثوري، مما أدى إلى نفيه إلى سيبيريا.</p>
+                </div>
+                <div class="content-card">
+                    <h4 data-lang-key="revolutionaryActivity">النشاط الثوري</h4>
+                    <p data-lang-key="revolutionaryActivityText">قضى لينين سنوات في المنفى في أوروبا، حيث أسس صحيفة "الإيسكرا" (الشرارة) وقاد حزب العمال الاشتراكي الديمقراطي الروسي. طور نظريته حول الحزب الثوري المحترف في كتابه "ما العمل؟".</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- أعماله -->
+        <section id="works" class="content-section">
+            <h3 data-lang-key="works">أعماله</h3>
+            <div class="content-grid">
+                <div class="content-card">
+                    <h4 data-lang-key="importantWorks">أعمال مهمة</h4>
+                    <ul>
+                        <li data-lang-key="work1">تطور الرأسمالية في روسيا (1899)</li>
+                        <li data-lang-key="work2">ما العمل؟ (1902)</li>
+                        <li data-lang-key="work3">الخطوة التالية لحكومة كيرنسكي (1917)</li>
+                        <li data-lang-key="work4">الدولة والثورة (1917)</li>
+                        <li data-lang-key="work5">المرض اليساري الطفولي في الشيوعية (1920)</li>
+                    </ul>
+                </div>
+                <div class="content-card">
+                    <h4 data-lang-key="politicalIdeas">الأفكار السياسية</h4>
+                    <p data-lang-key="politicalIdeasText">طور لينين الماركسية ليناسب الظروف الروسية، مؤكداً على دور الحزب الطليعي في قيادة البروليتاريا. قدم مفهوم الإمبريالية كأعلى مراحل الرأسمالية ودعم حق تقرير المصير للقوميات.</p>
+                </div>
+                <div class="content-card">
+                    <h4 data-lang-key="economicPolicies">السياسات الاقتصادية</h4>
+                    <p data-lang-key="economicPoliciesText">بعد الثورة، نفذ لينين سياسة "شيوعية الحرب" ثم تحول إلى "السياسة الاقتصادية الجديدة" (NEP) التي سمحت ببعض أشكال السوق الحرة لتحفيز الاقتصاد المتضرر من الحرب الأهلية.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- إرثه -->
+        <section id="legacy" class="content-section">
+            <h3 data-lang-key="legacy">إرثه</h3>
+            <div class="content-grid">
+                <div class="content-card">
+                    <h4 data-lang-key="ussrFoundation">تأسيس الاتحاد السوفيتي</h4>
+                    <p data-lang-key="ussrFoundationText">قاد لينين البلاشفة إلى السلطة خلال ثورة أكتوبر 1917، وأنشأ أول دولة اشتراكية في العالم. في عام 1922، أسس اتحاد الجمهوريات الاشتراكية السوفيتية، الذي أصبح قوة عالمية عظمى.</p>
+                </div>
+                <div class="content-card">
+                    <h4 data-lang-key="internationalImpact">التأثير الدولي</h4>
+                    <p data-lang-key="internationalImpactText">ألهمت ثورة لينين حركات شيوعية في جميع أنحاء العالم وأدت إلى تأسيس الأممية الشيوعية (الكومنترن). أصبحت الماركسية-اللينينية الأيديولوجية الرسمية للعديد من الدول الاشتراكية.</p>
+                </div>
+                <div class="content-card">
+                    <h4 data-lang-key="deathAndSuccession">الوفاة والخلفاء</h4>
+                    <p data-lang-key="deathAndSuccessionText">توفي لينين في 21 يناير 1924 بعد سلسلة من السكتات الدماغية. تم تحنيط جثته وعرضها في الضريح بموسكو. خلفه جوزيف ستالين الذي قاد الاتحاد السوفيتي لعقود لاحقة.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- معرض الصور -->
+        <section id="gallery" class="content-section">
+            <h3 data-lang-key="gallery">معرض الصور</h3>
+            <div class="content-grid">
+                <div class="content-card">
+                    <h4 data-lang-key="leninPortraits">صور لينين</h4>
+                    <p data-lang-key="galleryText1">تم تصوير لينين في العديد من اللوحات والصور الفوتوغرافية التي توثق حياته ونشاطه الثوري.</p>
+                </div>
+                <div class="content-card">
+                    <h4 data-lang-key="revolutionArt">فن الثورة</h4>
+                    <p data-lang-key="galleryText2">ألهمت شخصية لينين العديد من الأعمال الفنية والملصقات الدعائية خلال الحقبة السوفيتية.</p>
+                </div>
+                <div class="content-card">
+                    <h4 data-lang-key="monuments">النصب التذكارية</h4>
+                    <p data-lang-key="galleryText3">نُصبت تماثيل ولينين في جميع أنحاء الاتحاد السوفيتي والدول الاشتراكية الأخرى.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <div class="logo-icon">☭</div>
+                    <h2>فلاديمير لينين</h2>
+                </div>
+                <div class="footer-links">
+                    <a href="#home" data-lang-key="home">الرئيسية</a>
+                    <a href="#biography" data-lang-key="biography">سيرة ذاتية</a>
+                    <a href="#works" data-lang-key="works">أعماله</a>
+                    <a href="#legacy" data-lang-key="legacy">إرثه</a>
+                    <a href="#gallery" data-lang-key="gallery">معرض الصور</a>
+                </div>
+                <p class="copyright" data-lang-key="copyright">© 2023 موقع فلاديمير لينين. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات متعددة اللغات
+        const translations = {
+            ar: {
+                home: "الرئيسية",
+                biography: "سيرة ذاتية",
+                works: "أعماله",
+                legacy: "إرثه",
+                gallery: "معرض الصور",
+                heroTitle: "فلاديمير إليتش لينين",
+                heroSubtitle: "قائد الثورة البلشفية ومؤسس الاتحاد السوفيتي",
+                earlyLife: "الحياة المبكرة",
+                earlyLifeText: "ولد فلاديمير إليتش أوليانوف (لينين) في 22 أبريل 1870 في سيمبيرسك، الإمبراطورية الروسية. كان والده مفتشًا للمدارس، وتأثر لينين في شبابه بإعدام أخيه الأكبر بسبب مشاركته في مؤامرة لاغتيال القصر.",
+                politicalAwakening: "الصحوة السياسية",
+                politicalAwakeningText: "طُرد لينين من جامعة قازان بسبب مشاركته في احتجاجات طلابية. درس القانون بشكل مستقل وأصبح محامياً. تأثر بأعمال كارل ماركس وانخرط في النشاط الثوري، مما أدى إلى نفيه إلى سيبيريا.",
+                revolutionaryActivity: "النشاط الثوري",
+                revolutionaryActivityText: "قضى لينين سنوات في المنفى في أوروبا، حيث أسس صحيفة 'الإيسكرا' (الشرارة) وقاد حزب العمال الاشتراكي الديمقراطي الروسي. طور نظريته حول الحزب الثوري المحترف في كتابه 'ما العمل؟'.",
+                importantWorks: "أعمال مهمة",
+                work1: "تطور الرأسمالية في روسيا (1899)",
+                work2: "ما العمل؟ (1902)",
+                work3: "الخطوة التالية لحكومة كيرنسكي (1917)",
+                work4: "الدولة والثورة (1917)",
+                work5: "المرض اليساري الطفولي في الشيوعية (1920)",
+                politicalIdeas: "الأفكار السياسية",
+                politicalIdeasText: "طور لينين الماركسية ليناسب الظروف الروسية، مؤكداً على دور الحزب الطليعي في قيادة البروليتاريا. قدم مفهوم الإمبريالية كأعلى مراحل الرأسمالية ودعم حق تقرير المصير للقوميات.",
+                economicPolicies: "السياسات الاقتصادية",
+                economicPoliciesText: "بعد الثورة، نفذ لينين سياسة 'شيوعية الحرب' ثم تحول إلى 'السياسة الاقتصادية الجديدة' (NEP) التي سمحت ببعض أشكال السوق الحرة لتحفيز الاقتصاد المتضرر من الحرب الأهلية.",
+                ussrFoundation: "تأسيس الاتحاد السوفيتي",
+                ussrFoundationText: "قاد لينين البلاشفة إلى السلطة خلال ثورة أكتوبر 1917، وأنشأ أول دولة اشتراكية في العالم. في عام 1922، أسس اتحاد الجمهوريات الاشتراكية السوفيتية، الذي أصبح قوة عالمية عظمى.",
+                internationalImpact: "التأثير الدولي",
+                internationalImpactText: "ألهمت ثورة لينين حركات شيوعية في جميع أنحاء العالم وأدت إلى تأسيس الأممية الشيوعية (الكومنترن). أصبحت الماركسية-اللينينية الأيديولوجية الرسمية للعديد من الدول الاشتراكية.",
+                deathAndSuccession: "الوفاة والخلفاء",
+                deathAndSuccessionText: "توفي لينين في 21 يناير 1924 بعد سلسلة من السكتات الدماغية. تم تحنيط جثته وعرضها في الضريح بموسكو. خلفه جوزيف ستالين الذي قاد الاتحاد السوفيتي لعقود لاحقة.",
+                leninPortraits: "صور لينين",
+                galleryText1: "تم تصوير لينين في العديد من اللوحات والصور الفوتوغرافية التي توثق حياته ونشاطه الثوري.",
+                revolutionArt: "فن الثورة",
+                galleryText2: "ألهمت شخصية لينين العديد من الأعمال الفنية والملصقات الدعائية خلال الحقبة السوفيتية.",
+                monuments: "النصب التذكارية",
+                galleryText3: "نُصبت تماثيل ولينين في جميع أنحاء الاتحاد السوفيتي والدول الاشتراكية الأخرى.",
+                copyright: "© 2023 موقع فلاديمير لينين. جميع الحقوق محفوظة."
+            },
+            en: {
+                home: "Home",
+                biography: "Biography",
+                works: "Works",
+                legacy: "Legacy",
+                gallery: "Gallery",
+                heroTitle: "Vladimir Ilyich Lenin",
+                heroSubtitle: "Leader of the Bolshevik Revolution and founder of the Soviet Union",
+                earlyLife: "Early Life",
+                earlyLifeText: "Vladimir Ilyich Ulyanov (Lenin) was born on April 22, 1870 in Simbirsk, Russian Empire. His father was a school inspector, and Lenin was influenced in his youth by the execution of his older brother for participating in a plot to assassinate the tsar.",
+                politicalAwakening: "Political Awakening",
+                politicalAwakeningText: "Lenin was expelled from Kazan University for participating in student protests. He studied law independently and became a lawyer. Influenced by the works of Karl Marx, he engaged in revolutionary activity, which led to his exile to Siberia.",
+                revolutionaryActivity: "Revolutionary Activity",
+                revolutionaryActivityText: "Lenin spent years in exile in Europe, where he founded the newspaper 'Iskra' (The Spark) and led the Russian Social Democratic Labor Party. He developed his theory of a professional revolutionary party in his book 'What Is To Be Done?'.",
+                importantWorks: "Important Works",
+                work1: "The Development of Capitalism in Russia (1899)",
+                work2: "What Is To Be Done? (1902)",
+                work3: "The Next Tasks of the Soviet Government (1917)",
+                work4: "The State and Revolution (1917)",
+                work5: "Left-Wing Communism: An Infantile Disorder (1920)",
+                politicalIdeas: "Political Ideas",
+                politicalIdeasText: "Lenin developed Marxism to suit Russian conditions, emphasizing the role of the vanguard party in leading the proletariat. He introduced the concept of imperialism as the highest stage of capitalism and supported the right of nations to self-determination.",
+                economicPolicies: "Economic Policies",
+                economicPoliciesText: "After the revolution, Lenin implemented the policy of 'War Communism' then shifted to the 'New Economic Policy' (NEP) which allowed some forms of free market to stimulate the economy damaged by civil war.",
+                ussrFoundation: "Foundation of the USSR",
+                ussrFoundationText: "Lenin led the Bolsheviks to power during the October Revolution of 1917, establishing the world's first socialist state. In 1922, he founded the Union of Soviet Socialist Republics, which became a global superpower.",
+                internationalImpact: "International Impact",
+                internationalImpactText: "Lenin's revolution inspired communist movements worldwide and led to the establishment of the Communist International (Comintern). Marxism-Leninism became the official ideology of many socialist states.",
+                deathAndSuccession: "Death and Succession",
+                deathAndSuccessionText: "Lenin died on January 21, 1924 after a series of strokes. His body was embalmed and displayed in the Mausoleum in Moscow. He was succeeded by Joseph Stalin who led the Soviet Union for subsequent decades.",
+                leninPortraits: "Lenin Portraits",
+                galleryText1: "Lenin was depicted in numerous paintings and photographs documenting his life and revolutionary activity.",
+                revolutionArt: "Revolution Art",
+                galleryText2: "Lenin's figure inspired many works of art and propaganda posters during the Soviet era.",
+                monuments: "Monuments",
+                galleryText3: "Statues of Lenin were erected throughout the Soviet Union and other socialist countries.",
+                copyright: "© 2023 Vladimir Lenin Website. All rights reserved."
+            },
+            fr: {
+                home: "Accueil",
+                biography: "Biographie",
+                works: "Œuvres",
+                legacy: "Héritage",
+                gallery: "Galerie",
+                heroTitle: "Vladimir Ilitch Lénine",
+                heroSubtitle: "Chef de la révolution bolchevique et fondateur de l'Union soviétique",
+                earlyLife: "Jeunesse",
+                earlyLifeText: "Vladimir Ilitch Oulianov (Lénine) est né le 22 avril 1870 à Simbirsk, Empire russe. Son père était inspecteur des écoles, et Lénine a été influencé dans sa jeunesse par l'exécution de son frère aîné pour participation à un complot visant à assassiner le tsar.",
+                politicalAwakening: "Éveil politique",
+                politicalAwakeningText: "Lénine fut expulsé de l'Université de Kazan pour avoir participé à des manifestations étudiantes. Il étudia le droit de manière indépendante et devint avocat. Influencé par les œuvres de Karl Marx, il s'engagea dans l'activité révolutionnaire, ce qui conduisit à son exil en Sibérie.",
+                revolutionaryActivity: "Activité révolutionnaire",
+                revolutionaryActivityText: "Lénine passa des années en exil en Europe, où il fonda le journal 'Iskra' (L'Étincelle) et dirigea le Parti ouvrier social-démocrate de Russie. Il développa sa théorie du parti révolutionnaire professionnel dans son livre 'Que faire ?'.",
+                importantWorks: "Œuvres importantes",
+                work1: "Le Développement du capitalisme en Russie (1899)",
+                work2: "Que faire ? (1902)",
+                work3: "Les Tâches immédiates du pouvoir des Soviets (1917)",
+                work4: "L'État et la Révolution (1917)",
+                work5: "La Maladie infantile du communisme (1920)",
+                politicalIdeas: "Idées politiques",
+                politicalIdeasText: "Lénine a développé le marxisme pour s'adapter aux conditions russes, en soulignant le rôle du parti d'avant-garde dans la direction du prolétariat. Il a introduit le concept de l'impérialisme comme stade suprême du capitalisme et a soutenu le droit des nations à l'autodétermination.",
+                economicPolicies: "Politiques économiques",
+                economicPoliciesText: "Après la révolution, Lénine mit en œuvre la politique du 'communisme de guerre' puis passa à la 'Nouvelle politique économique' (NEP) qui permit certaines formes de marché libre pour stimuler l'économie endommagée par la guerre civile.",
+                ussrFoundation: "Fondation de l'URSS",
+                ussrFoundationText: "Lénine conduisit les bolcheviks au pouvoir lors de la révolution d'Octobre 1917, établissant le premier État socialiste du monde. En 1922, il fonda l'Union des républiques socialistes soviétiques, qui devint une superpuissance mondiale.",
+                internationalImpact: "Impact international",
+                internationalImpactText: "La révolution de Lénine inspira des mouvements communistes dans le monde entier et conduisit à la création de l'Internationale communiste (Komintern). Le marxisme-léninisme devint l'idéologie officielle de nombreux États socialistes.",
+                deathAndSuccession: "Mort et succession",
+                deathAndSuccessionText: "Lénine mourut le 21 janvier 1924 après une série d'attaques cérébrales. Son corps fut embaumé et exposé dans le mausolée de Moscou. Il fut succédé par Joseph Staline qui dirigea l'Union soviétique pendant les décennies suivantes.",
+                leninPortraits: "Portraits de Lénine",
+                galleryText1: "Lénine fut représenté dans de nombreuses peintures et photographies documentant sa vie et son activité révolutionnaire.",
+                revolutionArt: "Art de la révolution",
+                galleryText2: "La figure de Lénine inspira de nombreuses œuvres d'art et affiches de propagande pendant l'ère soviétique.",
+                monuments: "Monuments",
+                galleryText3: "Des statues de Lénine furent érigées dans toute l'Union soviétique et d'autres pays socialistes.",
+                copyright: "© 2023 Site Web de Vladimir Lénine. Tous droits réservés."
+            },
+            ru: {
+                home: "Главная",
+                biography: "Биография",
+                works: "Труды",
+                legacy: "Наследие",
+                gallery: "Галерея",
+                heroTitle: "Владимир Ильич Ленин",
+                heroSubtitle: "Лидер Октябрьской революции и основатель Советского Союза",
+                earlyLife: "Ранние годы",
+                earlyLifeText: "Владимир Ильич Ульянов (Ленин) родился 22 апреля 1870 года в Симбирске, Российская империя. Его отец был инспектором школ, и на Ленина в юности повлияла казнь его старшего брата за участие в заговоре с целью убийства царя.",
+                politicalAwakening: "Политическое пробуждение",
+                politicalAwakeningText: "Ленин был исключен из Казанского университета за участие в студенческих протестах. Он самостоятельно изучал право и стал юристом. Под влиянием работ Карла Маркса он занялся революционной деятельностью, что привело к его ссылке в Сибирь.",
+                revolutionaryActivity: "Революционная деятельность",
+                revolutionaryActivityText: "Ленин провел годы в изгнании в Европе, где основал газету 'Искра' и возглавил Российскую социал-демократическую рабочую партию. Он разработал свою теорию профессиональной революционной партии в своей книге 'Что делать?'.",
+                importantWorks: "Важные работы",
+                work1: "Развитие капитализма в России (1899)",
+                work2: "Что делать? (1902)",
+                work3: "Очередные задачи Советской власти (1917)",
+                work4: "Государство и революция (1917)",
+                work5: "Детская болезнь 'левизны' в коммунизме (1920)",
+                politicalIdeas: "Политические идеи",
+                politicalIdeasText: "Ленин развил марксизм, чтобы он соответствовал российским условиям, подчеркивая роль авангардной партии в руководстве пролетариатом. Он ввел понятие империализма как высшей стадии капитализма и поддерживал право наций на самоопределение.",
+                economicPolicies: "Экономическая политика",
+                economicPoliciesText: "После революции Ленин проводил политику 'военного коммунизма', затем перешел к 'Новой экономической политике' (НЭП), которая допускала некоторые формы свободного рынка для стимулирования экономики, пострадавшей от гражданской войны.",
+                ussrFoundation: "Основание СССР",
+                ussrFoundationText: "Ленин привел большевиков к власти во время Октябрьской революции 1917 года, установив первое в мире социалистическое государство. В 1922 году он основал Союз Советских Социалистических Республик, который стал мировой сверхдержавой.",
+                internationalImpact: "Международное влияние",
+                internationalImpactText: "Революция Ленина вдохновила коммунистические движения по всему миру и привела к созданию Коммунистического Интернационала (Коминтерна). Марксизм-ленинизм стал официальной идеологией многих социалистических государств.",
+                deathAndSuccession: "Смерть и преемственность",
+                deathAndSuccessionText: "Ленин умер 21 января 1924 года после серии инсультов. Его тело было забальзамировано и выставлено в Мавзолее в Москве. Его преемником стал Иосиф Сталин, который руководил Советским Союзом в последующие десятилетия.",
+                leninPortraits: "Портреты Ленина",
+                galleryText1: "Ленин был изображен в многочисленных картинах и фотографиях, документирующих его жизнь и революционную деятельность.",
+                revolutionArt: "Искусство революции",
+                galleryText2: "Фигура Ленина вдохновила множество произведений искусства и пропагандистских плакатов в советскую эпоху.",
+                monuments: "Памятники",
+                galleryText3: "Памятники Ленину были установлены по всему Советскому Союзу и другим социалистическим странам.",
+                copyright: "© 2023 Сайт Владимира Ленина. Все права защищены."
+            }
+        };
+
+        // وظيفة تغيير اللغة
+        function changeLanguage(lang) {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            
+            // تحديث جميع العناصر التي تحتوي على data-lang-key
+            const elements = document.querySelectorAll('[data-lang-key]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-lang-key');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            // حفظ اللغة المفضلة
+            localStorage.setItem('preferred-language', lang);
+        }
+
+        // تحميل اللغة المفضلة عند بدء التشغيل
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('preferred-language') || 'ar';
+            changeLanguage(savedLang);
+        });
+
+        // التنقل السلس بين الأقسام
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>  
